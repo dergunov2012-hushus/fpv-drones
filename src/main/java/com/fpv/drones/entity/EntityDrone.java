@@ -6,7 +6,6 @@ import com.fpv.drones.item.ItemBattery;
 import com.fpv.drones.item.ItemDrone;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.datasync.DataParameter;
@@ -24,7 +23,6 @@ public class EntityDrone extends Entity {
     public static final DataParameter<Boolean> MODE=EntityDataManager.createKey(EntityDrone.class,DataSerializers.BOOLEAN);
     public static final DataParameter<Boolean> HASB=EntityDataManager.createKey(EntityDrone.class,DataSerializers.BOOLEAN);
     public static final DataParameter<Integer> CHG=EntityDataManager.createKey(EntityDrone.class,DataSerializers.VARINT);
-    // настройки полёта (можно крутить)
     public static final float GRAV=0.045F,THRUST=0.10F,DRAG=0.985F,CRASH=0.55F;
     public static final float RATE_PR=20F,RATE_YAW=12F,ANGLE_MAX=35F;
     public float[] q={1,0,0,0};
@@ -42,7 +40,6 @@ public class EntityDrone extends Entity {
     public int charge(){return dataManager.get(CHG);}
     public boolean acro(){return dataManager.get(MODE);}
     public float thr(){return dataManager.get(THR);}
-    // ---- математика кватернионов ----
     public static float[] mul(float[] a,float[] b){
         return new float[]{a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],
             a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],
@@ -76,7 +73,6 @@ public class EntityDrone extends Entity {
         AxisAlignedBB bb=getEntityBoundingBox().offset(dx,dy,dz);
         return !world.getCollisionBoxes(this,bb).isEmpty();
     }
-    // клиентская симуляция (пульт)
     public void clientSim(float inP,float inR,float inY,float gasUp,float gasDn){
         if(!local){sx=posX;sy=posY;sz=posZ;svx=motionX;svy=motionY;svz=motionZ;q=quat();local=true;}
         float[] R=rot(q,new float[]{1,0,0}),U=rot(q,new float[]{0,1,0}),Fw=rot(q,new float[]{0,0,1});
@@ -98,23 +94,19 @@ public class EntityDrone extends Entity {
         if(collides(svx,svy,svz)){
             double sp=Math.sqrt(svx*svx+svy*svy+svz*svz);
             if(sp>CRASH)crash=true;
-            if(!collides(svx,0,0))sz+=0; else svx=0;
-            if(!collides(0,svy,0)){} else svy=0;
-            if(!collides(0,0,svz)){} else svz=0;
+            if(collides(svx,0,0))svx=0;
+            if(collides(0,svy,0))svy=0;
+            if(collides(0,0,svz))svz=0;
         }
         sx+=svx;sy+=svy;sz+=svz;
         setPosition(sx,sy,sz);motionX=svx;motionY=svy;motionZ=svz;
         syncQuat();
         FPVDronesMod.NET.sendToServer(new com.fpv.drones.net.PacketDrone(sx,sy,sz,svx,svy,svz,q,throttle,acro,crash));
     }
-    void syncQuat(){dataManager.set(QW,q[0]);dataManager.set(QX,q[1]);dataManager.set(QY,q[2]);dataManager.set(QZ,q[3]);dataManager.set(THR,throttle);dataManager.set(MODE,acro);}
+    public void syncQuat(){dataManager.set(QW,q[0]);dataManager.set(QX,q[1]);dataManager.set(QY,q[2]);dataManager.set(QZ,q[3]);dataManager.set(THR,throttle);dataManager.set(MODE,acro);}
     @Override public void onUpdate(){
         super.onUpdate();
-        if(world.isRemote){
-            if(!(getControllingPassenger() instanceof EntityPlayer)||!isBeingRidden()){/* ждём пульт */}
-            return;
-        }
-        // сервер: разряд батареи
+        if(world.isRemote)return;
         if(hasBat()&&charge()>0&&thr()>0){drain++;if(drain>=5){drain=0;dataManager.set(CHG,charge()-1);}}
         if(!isBeingRidden()){
             motionY-=GRAV;motionX*=DRAG;motionY*=DRAG;motionZ*=DRAG;
@@ -126,7 +118,7 @@ public class EntityDrone extends Entity {
             setPosition(posX+motionX,posY+motionY,posZ+motionZ);
         }
     }
-    void drop(){
+    public void drop(){
         ItemStack s=new ItemStack(ModItems.DRONE);
         NBTTagCompound t=new NBTTagCompound();
         t.setInteger("Charge",charge());t.setBoolean("HasBattery",hasBat());
