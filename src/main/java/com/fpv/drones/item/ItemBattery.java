@@ -13,7 +13,7 @@ public class ItemBattery extends Item {
 
     public ItemBattery() {
         setRegistryName(FPVDronesMod.MODID, "battery");
-        setUnlocalizedName(FPVDronesMod.MODID + ".battery");
+        setTranslationKey(FPVDronesMod.MODID + ".battery");
         setCreativeTab(FPVDronesMod.TAB);
         setMaxStackSize(1);
         setMaxDamage(CAPACITY);
