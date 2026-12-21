@@ -1,0 +1,9 @@
+
+[{
+  "modid": "fpvdrones",
+  "name": "FPV Drones",
+  "description": "FPV квадрокоптеры с честным акро-режимом",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "authorList": ["FPV team"]
+}]
