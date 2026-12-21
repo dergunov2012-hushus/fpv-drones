@@ -15,7 +15,7 @@ public class FPVDronesMod {
 
     public static final CreativeTabs TAB = new CreativeTabs("fpvdrones") {
         @Override
-        public ItemStack getTabIconItem() {
+        public ItemStack createIcon() {
             return new ItemStack(ModItems.DRONE);
         }
     };
