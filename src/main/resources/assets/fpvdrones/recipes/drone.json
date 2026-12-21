@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["MCM", " F ", "MKM"], "key": {"M": {"item": "fpvdrones:motor"}, "C": {"item": "fpvdrones:camera"}, "F": {"item": "fpvdrones:frame"}, "K": {"item": "fpvdrones:chip"}}, "result": {"item": "fpvdrones:drone"}}
