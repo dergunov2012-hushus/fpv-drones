@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["IGI", "RDR"], "key": {"I": {"item": "minecraft:iron_ingot"}, "G": {"item": "minecraft:gold_ingot"}, "R": {"item": "minecraft:redstone"}, "D": {"item": "minecraft:diamond"}}, "result": {"item": "fpvdrones:chip"}}
