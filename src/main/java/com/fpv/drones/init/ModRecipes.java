@@ -13,6 +13,7 @@ import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.registries.IForgeRegistry;
+import net.minecraftforge.registries.IForgeRegistryEntry;
 @Mod.EventBusSubscriber(modid=FPVDronesMod.MODID)
 public class ModRecipes {
     @SubscribeEvent public static void reg(RegistryEvent.Register<IRecipe> e){
@@ -21,9 +22,8 @@ public class ModRecipes {
         c.setRegistryName(new ResourceLocation(FPVDronesMod.MODID,"charge_drone"));
         r.register(c);
     }
-    public static class Charge implements IRecipe {
+    public static class Charge extends IForgeRegistryEntry.Impl<IRecipe> implements IRecipe {
         int droneSlot=-1,batSlot=-1;
-        @Override public Class<IRecipe> getRegistryType(){return IRecipe.class;}
         @Override public boolean matches(InventoryCrafting inv,World w){
             droneSlot=-1;batSlot=-1;int n=0;
             for(int i=0;i<inv.getSizeInventory();i++){
