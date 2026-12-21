@@ -1,0 +1,7 @@
+item.fpvdrones.chip.name=Полётный контроллер
+item.fpvdrones.frame.name=Рама
+item.fpvdrones.motor.name=Мотор
+item.fpvdrones.camera.name=FPV-камера
+item.fpvdrones.battery.name=Аккумулятор
+item.fpvdrones.drone.name=FPV-дрон
+itemGroup.fpvdrones=FPV Дроны
