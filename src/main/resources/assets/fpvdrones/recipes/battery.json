@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["RRR", " Z "], "key": {"R": {"item": "minecraft:redstone"}, "Z": {"item": "minecraft:gold_nugget"}}, "result": {"item": "fpvdrones:battery", "data": 1000}}
