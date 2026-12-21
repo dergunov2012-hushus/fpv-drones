@@ -1,6 +1,7 @@
 
 package com.fpv.drones.client;
 import com.fpv.drones.entity.EntityDrone;
+import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.Render;
@@ -8,21 +9,22 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 public class RenderDrone extends Render<EntityDrone> {
     static final ResourceLocation TEX=new ResourceLocation("fpvdrones","textures/entity/white.png");
+    ModelBase model=new ModelBase(){};
     ModelRenderer arm1,arm2,m1,m2,m3,m4,p1,p2,p3,p4,bat,cam;
     public RenderDrone(RenderManager rm){
         super(rm);
-        arm1=new ModelRenderer(this,0,0);arm1.addBox(-7,-1,-1,14,2,2);
-        arm2=new ModelRenderer(this,0,0);arm2.addBox(-1,-1,-7,2,2,14);
-        m1=new ModelRenderer(this,0,0);m1.addBox(-1,0,-1,2,2,2);
-        m2=new ModelRenderer(this,0,0);m2.addBox(-1,0,-1,2,2,2);
-        m3=new ModelRenderer(this,0,0);m3.addBox(-1,0,-1,2,2,2);
-        m4=new ModelRenderer(this,0,0);m4.addBox(-1,0,-1,2,2,2);
-        p1=new ModelRenderer(this,0,0);p1.addBox(-4,0,-0.5F,8,1,1);
-        p2=new ModelRenderer(this,0,0);p2.addBox(-4,0,-0.5F,8,1,1);
-        p3=new ModelRenderer(this,0,0);p3.addBox(-4,0,-0.5F,8,1,1);
-        p4=new ModelRenderer(this,0,0);p4.addBox(-4,0,-0.5F,8,1,1);
-        bat=new ModelRenderer(this,0,0);bat.addBox(-2,1,-3,4,3,6);
-        cam=new ModelRenderer(this,0,0);cam.addBox(-1,0,4,2,2,2);
+        arm1=new ModelRenderer(model,0,0);arm1.addBox(-7,-1,-1,14,2,2);
+        arm2=new ModelRenderer(model,0,0);arm2.addBox(-1,-1,-7,2,2,14);
+        m1=new ModelRenderer(model,0,0);m1.addBox(-1,0,-1,2,2,2);
+        m2=new ModelRenderer(model,0,0);m2.addBox(-1,0,-1,2,2,2);
+        m3=new ModelRenderer(model,0,0);m3.addBox(-1,0,-1,2,2,2);
+        m4=new ModelRenderer(model,0,0);m4.addBox(-1,0,-1,2,2,2);
+        p1=new ModelRenderer(model,0,0);p1.addBox(-4,0,-0.5F,8,1,1);
+        p2=new ModelRenderer(model,0,0);p2.addBox(-4,0,-0.5F,8,1,1);
+        p3=new ModelRenderer(model,0,0);p3.addBox(-4,0,-0.5F,8,1,1);
+        p4=new ModelRenderer(model,0,0);p4.addBox(-4,0,-0.5F,8,1,1);
+        bat=new ModelRenderer(model,0,0);bat.addBox(-2,1,-3,4,3,6);
+        cam=new ModelRenderer(model,0,0);cam.addBox(-1,0,4,2,2,2);
     }
     @Override protected ResourceLocation getEntityTexture(EntityDrone e){return TEX;}
     @Override public void doRender(EntityDrone e,double x,double y,double z,float yaw,float pt){
