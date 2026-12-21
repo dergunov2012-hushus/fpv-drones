@@ -1,0 +1,7 @@
+item.fpvdrones.chip.name=Flight Controller
+item.fpvdrones.frame.name=Frame
+item.fpvdrones.motor.name=Motor
+item.fpvdrones.camera.name=FPV Camera
+item.fpvdrones.battery.name=Battery
+item.fpvdrones.drone.name=FPV Drone
+itemGroup.fpvdrones=FPV Drones
